@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "441125140649",
+    "project_id": "mobile-hw-3",
+    "storage_bucket": "mobile-hw-3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:441125140649:android:f934e24378746511fb51b8",
+        "android_client_info": {
+          "package_name": "com.bim493.comment_list"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBGuXuaEHYQq-K0T2V0OKrxDjpbs74hR4w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
