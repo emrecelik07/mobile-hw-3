@@ -1,0 +1,22 @@
+rules_version = '2';
+
+// Security rules for the Comment List app.
+// Paste this into Firebase console > Firestore Database > Rules and click Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /comments/{commentId} {
+      // Everyone using the app can see all messages.
+      allow read: if true;
+
+      // A new message may only contain a non-empty text and the server time.
+      allow create: if request.resource.data.keys().hasAll(['text', 'createdAt'])
+                    && request.resource.data.keys().hasOnly(['text', 'createdAt'])
+                    && request.resource.data.text is string
+                    && request.resource.data.text.size() > 0
+                    && request.resource.data.createdAt == request.time;
+
+      // Messages cannot be edited or deleted from the app.
+      allow update, delete: if false;
+    }
+  }
+}
